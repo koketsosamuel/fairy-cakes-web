@@ -1,18 +1,24 @@
-/** Site images sourced from @fairycakesza Instagram archive. */
+/** Site images sourced from @fairycakesza Instagram archive. Imported from
+ * src/assets so Astro's build-time pipeline can optimise and resize them. */
+import hero from '../assets/images/hero.jpg';
+import petit1 from '../assets/images/petit-1.jpg';
+import petit2 from '../assets/images/petit-2.jpg';
+import petit3 from '../assets/images/petit-3.jpg';
+import petit4 from '../assets/images/petit-4.jpg';
+import roomLarge from '../assets/images/room-large.jpg';
+import roomSmall from '../assets/images/room-small.jpg';
+import sabena from '../assets/images/sabena.jpg';
+import logo from '../assets/images/logo.jpg';
+
 export const images = {
-  hero: '/images/hero.jpg',
-  petits: [
-    '/images/petit-1.jpg',
-    '/images/petit-2.jpg',
-    '/images/petit-3.jpg',
-    '/images/petit-4.jpg',
-  ],
+  hero,
+  petits: [petit1, petit2, petit3, petit4],
   room: {
-    large: '/images/room-large.jpg',
-    small: '/images/room-small.jpg',
+    large: roomLarge,
+    small: roomSmall,
   },
   /** Portrait of Sabena, used in the About section. */
-  portrait: '/images/sabena.jpg',
+  portrait: sabena,
   /** Circular Fairy Cakes brand mark (pink on white). */
-  logo: '/images/logo.jpg',
+  logo,
 } as const;

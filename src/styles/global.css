@@ -203,10 +203,11 @@ img {
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-size: 12px;
+  font-style: italic;
+  font-size: 16px;
   font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   width: auto;
   max-width: 100%;
   box-sizing: border-box;
@@ -334,8 +335,9 @@ img {
   gap: 10px;
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-size: 18px;
-  letter-spacing: 0.1em;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: -0.005em;
   text-transform: none;
   padding-left: 0.2em;
   color: var(--text);
@@ -1173,11 +1175,40 @@ img {
     --gallery-arch-height: 280px;
   }
 
+  /* Phones stutter hardest right here: three animated 60px-blur auras, a
+     spinning conic halo, a breathing ring, and a sweeping sheen were all
+     compositing under the sparkle canvas at once. Trim to one calm,
+     unanimated wash so the section stays elegant without fighting the
+     canvas for frame budget. */
+  .hero__aura--butter,
+  .hero__aura--sage,
+  .hero__halo,
+  .hero__sheen {
+    display: none;
+  }
+
+  .hero__aura--blush {
+    width: 80vw;
+    max-width: 420px;
+    filter: blur(34px);
+    animation: none;
+  }
+
+  .hero__ring {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .hero__image-wrap {
+    animation: none;
+  }
+
   .page__blob--yellow {
     width: 280px;
     height: 280px;
     top: -80px;
     left: -80px;
+    animation: none;
   }
 
   .page__blob--green {
@@ -1185,6 +1216,7 @@ img {
     height: 240px;
     top: 180px;
     right: -100px;
+    animation: none;
   }
 
   .nav {
@@ -1315,12 +1347,23 @@ img {
     margin-top: 44px;
   }
 
+  /* two side by side, the third centred full-width below — same shape as
+     tablet, just with tighter card padding so the pair doesn't feel cramped */
   .saisons__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .saisons__grid .saison-card:last-child {
-    max-width: 100%;
+    grid-column: 1 / -1;
+    max-width: 60%;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .saison-card {
+    padding: clamp(20px, 5vw, 32px) clamp(16px, 4vw, 24px);
+    min-height: 130px;
   }
 
   .order__footer {

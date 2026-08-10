@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { images } from '../data/images';
 
 const cakes = [
@@ -34,14 +35,14 @@ const cakes = [
 ---
 
 <section id="gallery" class="section petits" aria-labelledby="gallery-title">
-  <h2 id="gallery-title" class="petits__title">Our cakes</h2>
-  <p class="petits__subtitle">Made to order — every cake finished by hand</p>
+  <h2 id="gallery-title" class="petits__title">Our bakes</h2>
+  <p class="petits__subtitle">Made to order — every batch finished by hand</p>
   <div class="petits__grid">
     {
       cakes.map((cake) => (
         <article class={`petit-card ${cake.class}`}>
           <div class="petit-card__image">
-            <img src={cake.image} alt={cake.alt} loading="lazy" />
+            <Image src={cake.image} alt={cake.alt} width={640} loading="lazy" />
           </div>
           <h3 class="petit-card__name">{cake.title}</h3>
           <p class="petit-card__detail">{cake.detail}</p>

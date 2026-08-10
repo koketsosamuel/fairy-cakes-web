@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { images } from '../data/images';
 import { site } from '../data/site';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
@@ -8,7 +9,7 @@ import WhatsAppIcon from './icons/WhatsAppIcon.astro';
   <div class="nav">
     <input type="checkbox" id="nav-toggle" class="nav__checkbox" />
     <a href="#" class="nav__logo" aria-label={site.name}>
-      <img class="nav__mark" src={images.logo} alt="" width="60" height="60" />
+      <Image class="nav__mark" src={images.logo} alt="" width={120} />
       <span class="nav__wordmark">{site.name}</span>
     </a>
     <a
@@ -47,6 +48,33 @@ import WhatsAppIcon from './icons/WhatsAppIcon.astro';
       if (toggle instanceof HTMLInputElement) toggle.checked = false;
     });
   });
+
+  const logo = document.querySelector('.nav__logo');
+  logo?.addEventListener('click', (event) => {
+    event.preventDefault();
+    const toggle = document.getElementById('nav-toggle');
+    if (toggle instanceof HTMLInputElement) toggle.checked = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Dismiss the mobile drawer on outside tap/click and on focus leaving the
+     nav entirely (keyboard tab-away), not just on choosing a link. */
+  const navToggle = document.getElementById('nav-toggle');
+  const navEl = document.querySelector('.nav');
+  if (navToggle instanceof HTMLInputElement && navEl instanceof HTMLElement) {
+    document.addEventListener('pointerdown', (event) => {
+      if (navToggle.checked && !navEl.contains(event.target)) {
+        navToggle.checked = false;
+      }
+    });
+
+    navEl.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (navToggle.checked && !(next instanceof Node && navEl.contains(next))) {
+        navToggle.checked = false;
+      }
+    });
+  }
 
   /* Shrink the logo as the page scrolls: --nav-shrink runs 0 → 1 over the
      first SHRINK_OVER pixels, and the CSS interpolates the mark between its

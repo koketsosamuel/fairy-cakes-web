@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { images } from '../data/images';
 import { site } from '../data/site';
 ---
@@ -8,9 +9,10 @@ import { site } from '../data/site';
   <div class="room__layout">
     <div class="room__images">
       <div class="room__image--large">
-        <img
+        <Image
           src={images.room.large}
           alt="Iced Christmas tree cookies in sage and teal, piped with knit and pine textures"
+          width={1150}
           loading="lazy"
         />
       </div>
@@ -26,9 +28,10 @@ import { site } from '../data/site';
           >
         </svg>
         <div class="room__image--small">
-          <img
+          <Image
             src={images.portrait}
             alt={`${site.owner}, the baker behind Fairy Cakes`}
+            width={960}
             loading="lazy"
           />
         </div>

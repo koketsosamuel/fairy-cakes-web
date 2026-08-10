@@ -37,6 +37,24 @@
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // Mobile browsers fire `resize` on nearly every scroll tick as the
+    // address bar shows/hides. Resizing a canvas clears it, so an
+    // un-debounced listener made the trail flicker constantly on scroll.
+    // Width is what actually matters for layout; ignore height-only churn.
+    let resizeQueued = false;
+    let lastWidth = 0;
+    function queueResize() {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => {
+        resizeQueued = false;
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          resize();
+        }
+      });
+    }
+
     function spawn(x, y, count, spread, force) {
       for (let i = 0; i < count && sparkles.length < MAX; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -113,8 +131,8 @@
     }
 
     function start() {
-      // the canvas can be sized while the tab is hidden (viewport 0); re-fit lazily
-      if (width !== window.innerWidth || height !== window.innerHeight) resize();
+      // the canvas can be sized while the tab is hidden (width collapses to 0); re-fit lazily
+      if (!canvas.width || !canvas.height) resize();
       if (!running) {
         running = true;
         frame = requestAnimationFrame(tick);
@@ -122,6 +140,10 @@
     }
 
     function onMove(event) {
+      // Touch scrolling fires pointermove continuously — following the
+      // trail there reads as chaotic bursts while the page just scrolls.
+      // The mouse trail stays; touch gets the tap burst from onDown instead.
+      if (event.pointerType === 'touch') return;
       pointerX = event.clientX;
       pointerY = event.clientY;
       const speed = Math.hypot(pointerX - lastX, pointerY - lastY);
@@ -142,17 +164,18 @@
     }
 
     function enable() {
+      lastWidth = window.innerWidth;
       resize();
       canvas.style.display = 'block';
       window.addEventListener('pointermove', onMove, { passive: true });
       window.addEventListener('pointerdown', onDown, { passive: true });
-      window.addEventListener('resize', resize);
+      window.addEventListener('resize', queueResize, { passive: true });
     }
 
     function disable() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', queueResize);
       cancelAnimationFrame(frame);
       running = false;
       sparkles.length = 0;

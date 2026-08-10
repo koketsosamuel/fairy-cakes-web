@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { images } from '../data/images';
 import { site } from '../data/site';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
@@ -8,12 +9,11 @@ import PhoneIcon from './icons/PhoneIcon.astro';
 ---
 
 <section id="contact" class="section order" aria-labelledby="order-title">
-  <img
+  <Image
     class="order__mark"
     src={images.logo}
     alt={`${site.name} logo`}
-    width="96"
-    height="96"
+    width={192}
     loading="lazy"
   />
   <h2 id="order-title" class="order__title">Enquire for your order.</h2>
