@@ -113,15 +113,24 @@
         const alpha = t < 0.18 ? t / 0.18 : 1 - (t - 0.18) / 0.82;
         const scale = 0.55 + Math.sin(t * Math.PI) * 0.65;
 
+        // canvas shadowBlur is software-rasterized on most mobile browsers
+        // and tanks frame rate fast — a soft-edged radial fill reads as the
+        // same twinkle glow for a fraction of the cost.
         ctx.globalAlpha = Math.max(alpha, 0) * 0.9;
+        const glowRadius = s.size * scale * 2.2;
+        const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowRadius);
+        glow.addColorStop(0, s.hue);
+        glow.addColorStop(1, `${s.hue}00`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = s.hue;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = s.hue;
         star(s.x, s.y, s.size * scale, s.rot);
       }
 
       ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
 
       if (sparkles.length) {
         frame = requestAnimationFrame(tick);
@@ -155,12 +164,43 @@
       }
     }
 
-    /** A click or tap puffs a little cloud of dust outward. */
+    /** A click puffs a little cloud of dust outward — immediately for the
+     * mouse, since a click can't be the start of a scroll. */
     function onDown(event) {
+      if (event.pointerType === 'touch') return;
       lastX = event.clientX;
       lastY = event.clientY;
       spawn(event.clientX, event.clientY, 12, 26, 2.6);
       start();
+    }
+
+    // A touch that starts a scroll also fires pointerdown, so bursting
+    // there made nearly every scroll on mobile spawn dust. Wait for
+    // pointerup and only treat it as a tap if the finger barely moved and
+    // came up quickly — a real tap, not a swipe.
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+
+    function onTouchStart(event) {
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchStartT = event.timeStamp;
+    }
+
+    function onTouchEnd(event) {
+      const touch = event.changedTouches[0];
+      if (!touch) return;
+      const moved = Math.hypot(touch.clientX - touchStartX, touch.clientY - touchStartY);
+      const elapsed = event.timeStamp - touchStartT;
+      if (moved < 10 && elapsed < 400) {
+        lastX = touch.clientX;
+        lastY = touch.clientY;
+        spawn(touch.clientX, touch.clientY, 12, 26, 2.6);
+        start();
+      }
     }
 
     function enable() {
@@ -169,12 +209,16 @@
       canvas.style.display = 'block';
       window.addEventListener('pointermove', onMove, { passive: true });
       window.addEventListener('pointerdown', onDown, { passive: true });
+      window.addEventListener('touchstart', onTouchStart, { passive: true });
+      window.addEventListener('touchend', onTouchEnd, { passive: true });
       window.addEventListener('resize', queueResize, { passive: true });
     }
 
     function disable() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('resize', queueResize);
       cancelAnimationFrame(frame);
       running = false;

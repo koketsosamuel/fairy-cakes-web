@@ -20,7 +20,7 @@ export const site = {
   nav: [
     { label: 'Gallery', href: '#gallery' },
     { label: 'About', href: '#about' },
-    { label: 'Seasons', href: '#seasons' },
+    { label: 'Occasions', href: '#offerings' },
     { label: 'Contact', href: '#contact', cta: true },
   ],
 } as const;

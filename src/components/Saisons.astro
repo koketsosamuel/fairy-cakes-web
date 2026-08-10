@@ -1,57 +1,45 @@
 ---
-const saisons = [
+const offerings = [
   {
-    season: 'Spring',
-    lines: ['Rhubarb', '& rose'],
+    label: 'Tiered & timeless',
+    lines: ['Wedding', 'cakes'],
     class: 'saison-card--spring',
   },
   {
-    season: 'Summer',
-    lines: ['Apricot', '& verbena'],
+    label: 'Bright & personal',
+    lines: ['Birthday', 'cakes'],
     class: 'saison-card--summer',
   },
   {
-    season: 'Autumn',
-    lines: ['Quince', '& bay'],
+    label: 'Iced by hand',
+    lines: ['Cookies &', 'treats'],
     class: 'saison-card--autumn',
+  },
+  {
+    label: 'Any occasion',
+    lines: ['Custom', 'cakes'],
+    class: 'saison-card--custom',
   },
 ];
 ---
 
-<section id="seasons" class="section saisons" aria-labelledby="seasons-heading">
-  <h2 id="seasons-heading" class="saisons__title">Seasonal flavours</h2>
-  <p class="saisons__subtitle">What we're baking through the year</p>
+<section id="offerings" class="section saisons" aria-labelledby="offerings-heading">
+  <h2 id="offerings-heading" class="saisons__title">Made for every celebration</h2>
+  <p class="saisons__subtitle">
+    Wedding tiers, birthday cakes, iced cookies — whatever you're celebrating
+  </p>
   <div class="saisons__grid">
     {
-      saisons.map((saison) => (
-        <article class={`saison-card ${saison.class}`}>
-          <p class="saison-card__label">{saison.season}</p>
+      offerings.map((offering) => (
+        <article class={`saison-card ${offering.class}`}>
+          <p class="saison-card__label">{offering.label}</p>
           <p class="saison-card__name">
-            {saison.lines[0]}
+            {offering.lines[0]}
             <br />
-            {saison.lines[1]}
+            {offering.lines[1]}
           </p>
         </article>
       ))
     }
   </div>
 </section>
-
-<style>
-  .saisons__title {
-    text-align: center;
-    font-family: 'Bodoni Moda', Didot, serif;
-    font-size: clamp(32px, 7vw, 44px);
-    margin-bottom: 8px;
-  }
-
-  .saisons__subtitle {
-    text-align: center;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #9b7c76;
-    margin-bottom: clamp(28px, 5vw, 40px);
-    padding: 0 8px;
-  }
-</style>

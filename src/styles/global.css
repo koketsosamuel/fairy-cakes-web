@@ -944,7 +944,7 @@ img {
 
 .saisons__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -980,6 +980,14 @@ img {
 
 .saison-card--autumn .saison-card__label {
   color: #7e8a72;
+}
+
+.saison-card--custom {
+  background: var(--blush);
+}
+
+.saison-card--custom .saison-card__label {
+  color: #a5716a;
 }
 
 .saison-card__label {
@@ -1156,13 +1164,6 @@ img {
 
   .saisons__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .saisons__grid .saison-card:last-child {
-    grid-column: 1 / -1;
-    max-width: 50%;
-    margin: 0 auto;
-    width: 100%;
   }
 }
 
@@ -1347,18 +1348,10 @@ img {
     margin-top: 44px;
   }
 
-  /* two side by side, the third centred full-width below — same shape as
-     tablet, just with tighter card padding so the pair doesn't feel cramped */
+  /* 2x2 grid — tighter card padding so the row doesn't feel cramped */
   .saisons__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-  }
-
-  .saisons__grid .saison-card:last-child {
-    grid-column: 1 / -1;
-    max-width: 60%;
-    margin: 0 auto;
-    width: 100%;
   }
 
   .saison-card {
