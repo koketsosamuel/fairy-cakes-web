@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+---
+
+<nav class="section nav-wrap" aria-label="Main">
+  <div class="nav">
+    <input type="checkbox" id="nav-toggle" class="nav__checkbox" />
+    <a href="#" class="nav__logo">{site.name}</a>
+    <label for="nav-toggle" class="nav__toggle" aria-label="Toggle menu">
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+    </label>
+    <div class="nav__menu">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav__link', item.cta && 'nav__cta']}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.querySelectorAll('.nav__link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const toggle = document.getElementById('nav-toggle');
+      if (toggle instanceof HTMLInputElement) toggle.checked = false;
+    });
+  });
+</script>

@@ -1,0 +1,14 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact" class="section order" aria-labelledby="order-title">
+  <h2 id="order-title" class="order__title">Enquire for your order.</h2>
+  <a href={`mailto:${site.email}`} class="order__cta">Email for enquiries</a>
+  <div class="order__footer">
+    <span>{site.locationShort}, {site.city}</span>
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"
+      >@{site.instagram}</a>
+  </div>
+</section>

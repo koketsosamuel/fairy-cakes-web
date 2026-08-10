@@ -1,0 +1,52 @@
+---
+import { images } from '../data/images';
+
+const cakes = [
+  {
+    title: 'Celebration tiers',
+    detail: 'Custom cakes for birthdays, weddings, and milestones',
+    class: 'petit-card--1',
+    image: images.petits[0],
+    alt: 'Fairy Cakes celebration tier',
+  },
+  {
+    title: 'Themed creations',
+    detail: 'Hand-painted details and one-of-a-kind designs',
+    class: 'petit-card--2',
+    image: images.petits[1],
+    alt: 'Fairy Cakes themed cake',
+  },
+  {
+    title: 'Petit fours',
+    detail: 'Small treats, boxed and ready to gift',
+    class: 'petit-card--3',
+    image: images.petits[2],
+    alt: 'Fairy Cakes petit fours',
+  },
+  {
+    title: 'Seasonal specials',
+    detail: 'Limited flavours throughout the year',
+    class: 'petit-card--4',
+    image: images.petits[3],
+    alt: 'Fairy Cakes seasonal cake',
+  },
+];
+---
+
+<section id="gallery" class="section petits" aria-labelledby="gallery-title">
+  <h2 id="gallery-title" class="petits__title">Our cakes</h2>
+  <p class="petits__subtitle">Made to order — every cake finished by hand</p>
+  <div class="petits__grid">
+    {
+      cakes.map((cake) => (
+        <article class={`petit-card ${cake.class}`}>
+          <div class="petit-card__image">
+            <img src={cake.image} alt={cake.alt} loading="lazy" />
+          </div>
+          <h3 class="petit-card__name">{cake.title}</h3>
+          <p class="petit-card__detail">{cake.detail}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+const saisons = [
+  {
+    season: 'Spring',
+    lines: ['Rhubarb', '& rose'],
+    class: 'saison-card--spring',
+  },
+  {
+    season: 'Summer',
+    lines: ['Apricot', '& verbena'],
+    class: 'saison-card--summer',
+  },
+  {
+    season: 'Autumn',
+    lines: ['Quince', '& bay'],
+    class: 'saison-card--autumn',
+  },
+];
+---
+
+<section id="seasons" class="section saisons" aria-labelledby="seasons-heading">
+  <h2 id="seasons-heading" class="saisons__title">Seasonal flavours</h2>
+  <p class="saisons__subtitle">What we're baking through the year</p>
+  <div class="saisons__grid">
+    {
+      saisons.map((saison) => (
+        <article class={`saison-card ${saison.class}`}>
+          <p class="saison-card__label">{saison.season}</p>
+          <p class="saison-card__name">
+            {saison.lines[0]}
+            <br />
+            {saison.lines[1]}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .saisons__title {
+    text-align: center;
+    font-family: 'Bodoni Moda', Didot, serif;
+    font-size: clamp(32px, 7vw, 44px);
+    margin-bottom: 8px;
+  }
+
+  .saisons__subtitle {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9b7c76;
+    margin-bottom: clamp(28px, 5vw, 40px);
+    padding: 0 8px;
+  }
+</style>

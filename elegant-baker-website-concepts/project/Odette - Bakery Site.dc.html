@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Karla:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#F0DFDA;font-family:Karla,system-ui,sans-serif}
+a{color:#B0736C;text-decoration:none}
+a:hover{color:#3B2C29}
+@keyframes om-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</helmet>
+
+<div style="--blush:{{ blush }};--cream:{{ cream }};--grain:{{ grainOpacity }}">
+<div style="background:color-mix(in oklab, var(--blush,#F6D6CE) 82%, var(--cream,#FCF9F5))">
+<div style="position:relative;max-width:1280px;margin:0 auto;background:color-mix(in oklab, var(--blush,#F6D6CE) 82%, var(--cream,#FCF9F5));color:#3B2C29;font-family:Karla,'Helvetica Neue',sans-serif;overflow:hidden">
+<div style="position:absolute;inset:0;z-index:9;pointer-events:none;mix-blend-mode:multiply;opacity:var(--grain,.5);background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22/%3E%3C/filter%3E%3Crect width=%22140%22 height=%22140%22 filter=%22url(%23n)%22 opacity=%220.4%22/%3E%3C/svg%3E')"></div>
+<div style="position:absolute;top:-140px;left:-120px;width:520px;height:520px;border-radius:50%;background:#F5E7C6;filter:blur(2px);opacity:.55"></div>
+<div style="position:absolute;top:230px;right:-160px;width:440px;height:440px;border-radius:50%;background:#D5DCCB;opacity:.5"></div>
+
+<div style="position:relative;z-index:2;display:flex;justify-content:center;padding:26px 0 0">
+<div style="display:flex;align-items:center;gap:34px;background:rgba(255,253,251,.72);border:1px solid rgba(59,44,41,.09);border-radius:999px;padding:13px 30px;backdrop-filter:blur(6px);font-size:11px;letter-spacing:.14em;text-transform:uppercase">
+<a href="#petits" style="color:#3B2C29">Petits</a><a href="#room" style="color:#3B2C29">Gâteaux</a>
+<span style="font-family:'Bodoni Moda',Didot,serif;font-size:19px;letter-spacing:.3em;text-transform:none;padding-left:.3em">Odette</span>
+<a href="#saisons" style="color:#3B2C29">Saisons</a><a href="#order" style="color:#B0736C">Commander</a>
+</div>
+</div>
+
+<div style="position:relative;z-index:2;text-align:center;padding:70px 0 0">
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:clamp(84px,13.4vw,172px);line-height:.86;letter-spacing:.02em;color:#3B2C29">Odette</div>
+<div style="position:relative;width:min(430px,58%);aspect-ratio:43/56;margin:clamp(-96px,-7.5vw,-46px) auto 0;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 32px 70px -34px rgba(59,44,41,.45)">
+<image-slot id="b-hero" shape="rect" placeholder="arch hero — cake, flowers, soft light"></image-slot>
+</div>
+<p style="font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:34px;margin:44px 0 0;color:#5A4340">Small, slow, and impossibly soft.</p>
+<p style="font-size:15px;line-height:1.85;font-weight:300;max-width:440px;margin:20px auto 0;color:#6E5651">Cakes and petits fours made to order, two dozen at a time, in a kitchen the size of a bathtub.</p>
+</div>
+
+<div style="position:relative;z-index:2;margin-top:76px;background:#F5E7C6;border-top:1px solid rgba(59,44,41,.08);border-bottom:1px solid rgba(59,44,41,.08);padding:17px 0;overflow:hidden">
+<div style="display:flex;width:max-content;animation:om-marquee 30s linear infinite;font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:23px;color:#7A5B4E;white-space:nowrap">
+<span style="padding-right:44px">hand-laminated&nbsp;&nbsp;·&nbsp;&nbsp;milled in Normandy&nbsp;&nbsp;·&nbsp;&nbsp;thirty-six hour ferment&nbsp;&nbsp;·&nbsp;&nbsp;raw sugar only&nbsp;&nbsp;·&nbsp;&nbsp;wood-fired&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+<span style="padding-right:44px">hand-laminated&nbsp;&nbsp;·&nbsp;&nbsp;milled in Normandy&nbsp;&nbsp;·&nbsp;&nbsp;thirty-six hour ferment&nbsp;&nbsp;·&nbsp;&nbsp;raw sugar only&nbsp;&nbsp;·&nbsp;&nbsp;wood-fired&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+</div>
+</div>
+
+<div id="petits" style="position:relative;z-index:2;padding:92px clamp(24px,5vw,64px) 0;scroll-margin-top:24px">
+<div style="text-align:center;font-family:'Bodoni Moda',Didot,serif;font-size:44px;margin-bottom:8px">Les petits</div>
+<div style="text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9B7C76;margin-bottom:52px">Four at a time, boxed in ribbon</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px">
+<div style="background:#FBF3EF;border-radius:999px 999px 20px 20px;padding:22px 22px 30px;text-align:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden"><image-slot id="b-p1" shape="rect" placeholder="madeleine"></image-slot></div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:25px;margin-top:20px">Madeleine</div>
+<div style="font-size:12.5px;color:#8A6E69;margin-top:6px;line-height:1.6">Brown butter, lemon zest</div>
+</div>
+<div style="background:#F3EFE2;border-radius:999px 999px 20px 20px;padding:22px 22px 30px;text-align:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden"><image-slot id="b-p2" shape="rect" placeholder="financier"></image-slot></div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:25px;margin-top:20px">Financier</div>
+<div style="font-size:12.5px;color:#8A6E69;margin-top:6px;line-height:1.6">Almond, honey, sea salt</div>
+</div>
+<div style="background:#EDF0E8;border-radius:999px 999px 20px 20px;padding:22px 22px 30px;text-align:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden"><image-slot id="b-p3" shape="rect" placeholder="canelé"></image-slot></div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:25px;margin-top:20px">Canelé</div>
+<div style="font-size:12.5px;color:#8A6E69;margin-top:6px;line-height:1.6">Copper, beeswax, rum</div>
+</div>
+<div style="background:#F8ECEA;border-radius:999px 999px 20px 20px;padding:22px 22px 30px;text-align:center">
+<div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden"><image-slot id="b-p4" shape="rect" placeholder="religieuse"></image-slot></div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:25px;margin-top:20px">Religieuse</div>
+<div style="font-size:12.5px;color:#8A6E69;margin-top:6px;line-height:1.6">Rose cream, pale glaze</div>
+</div>
+</div>
+</div>
+
+<div id="room" style="position:relative;z-index:2;padding:116px clamp(24px,5vw,64px) 0;scroll-margin-top:24px">
+<div style="position:relative">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div style="position:relative;width:45%;aspect-ratio:13/14;border-radius:24px;overflow:hidden"><image-slot id="b-c1" shape="rect" placeholder="the shop window"></image-slot></div>
+<div style="position:relative;width:42%;aspect-ratio:4/5;margin-top:8%;border-radius:999px 999px 20px 20px;overflow:hidden"><image-slot id="b-c2" shape="rect" placeholder="odette at work"></image-slot></div>
+</div>
+<div style="position:absolute;left:31%;top:36%;width:min(400px,40%);box-sizing:border-box;background:#FFFCFA;border-radius:22px;padding:40px 38px;box-shadow:0 26px 60px -30px rgba(59,44,41,.4)">
+<div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#B0736C">The room</div>
+<p style="font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:27px;line-height:1.4;margin:16px 0 0">The window faces west. At four o'clock the light comes through the flour.</p>
+<p style="font-size:14px;line-height:1.8;font-weight:300;color:#6E5651;margin:18px 0 0">Eleven seats, one oven, no music before noon. Come in, sit down, point at what you want.</p>
+</div>
+</div>
+</div>
+
+<div id="saisons" style="position:relative;z-index:2;padding:40px clamp(24px,5vw,64px) 0;scroll-margin-top:24px">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div style="background:#F0E3E6;border-radius:20px;padding:52px 36px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#A57F84">Spring</div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:34px;line-height:1.15">Rhubarb<br>&amp; rose</div>
+</div>
+<div style="background:#F5E7C6;border-radius:20px;padding:52px 36px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#A08A5C">Summer</div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:34px;line-height:1.15">Apricot<br>&amp; verbena</div>
+</div>
+<div style="background:#D5DCCB;border-radius:20px;padding:52px 36px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#7E8A72">Autumn</div>
+<div style="font-family:'Bodoni Moda',Didot,serif;font-size:34px;line-height:1.15">Quince<br>&amp; bay</div>
+</div>
+</div>
+</div>
+
+<div id="order" style="position:relative;z-index:2;margin-top:104px;background:#C4877F;color:#FDF6F3;padding:88px clamp(24px,5vw,64px) 56px;text-align:center;scroll-margin-top:24px">
+<div style="font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:60px;line-height:1.1">Come by on a Sunday.</div>
+<a href="#order" style="display:inline-block;margin-top:34px;background:#FDF6F3;color:#8E5A53;border-radius:999px;padding:16px 40px;font-size:11px;letter-spacing:.22em;text-transform:uppercase">Reserve a box</a>
+<div style="display:flex;justify-content:center;gap:40px;margin-top:64px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85">
+<span>14 rue Saint-Maur, Paris XI</span><span>Wed — Sun, 8h</span><a href="#order" style="color:#FDF6F3">@odette.paris</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;blush&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F6D6CE&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#F6D6CE&quot;,&quot;#F1DAD4&quot;,&quot;#EFDCDD&quot;,&quot;#F2E1D4&quot;],&quot;section&quot;:&quot;Palette&quot;},&quot;cream&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FCF9F5&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#FCF9F5&quot;,&quot;#FBF6EF&quot;,&quot;#FAF6F6&quot;,&quot;#F6F4EE&quot;],&quot;section&quot;:&quot;Palette&quot;},&quot;grain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Texture&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      blush: this.props.blush ?? '#F6D6CE',
+      cream: this.props.cream ?? '#FCF9F5',
+      grainOpacity: this.props.grain === false ? '0' : '.5'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Petits from '../components/Petits.astro';
+import Room from '../components/Room.astro';
+import Saisons from '../components/Saisons.astro';
+import Order from '../components/Order.astro';
+---
+
+<Layout>
+  <div class="page-shell">
+    <Nav />
+    <main class="page">
+      <div class="page__grain" aria-hidden="true"></div>
+      <div class="page__blob--yellow" aria-hidden="true"></div>
+      <div class="page__blob--green" aria-hidden="true"></div>
+
+      <Hero />
+      <Petits />
+      <Room />
+      <Saisons />
+      <Order />
+    </main>
+  </div>
+</Layout>
