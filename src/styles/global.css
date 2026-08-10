@@ -1,4 +1,6 @@
 :root {
+  --font-display: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+  --font-body: Karla, 'Helvetica Neue', system-ui, sans-serif;
   --blush: #f6d6ce;
   --cream: #fcf9f5;
   --grain: 0.5;
@@ -13,6 +15,9 @@
   --blob-yellow: #f5e7c6;
   --blob-green: #d5dccb;
   --nav-height: 64px;
+  --nav-shrink: 0;
+  --logo-max: 60px;
+  --logo-min: 34px;
   --hero-arch-width: 430px;
   --hero-arch-height: 560px;
   --gallery-arch-height: 300px;
@@ -27,15 +32,36 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
   margin: 0;
   background: #f0dfda;
-  font-family: Karla, system-ui, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--text);
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -52,6 +78,18 @@ img {
   max-width: 100%;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .page-shell {
   background: color-mix(in oklab, var(--blush) 82%, var(--cream));
 }
@@ -63,8 +101,7 @@ img {
   padding-top: calc(var(--nav-height) + 12px);
   background: color-mix(in oklab, var(--blush) 82%, var(--cream));
   color: var(--text);
-  font-family: Karla, 'Helvetica Neue', sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-body);
 }
 
 .page__grain {
@@ -77,6 +114,14 @@ img {
   background-image: url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22/%3E%3C/filter%3E%3Crect width=%22140%22 height=%22140%22 filter=%22url(%23n)%22 opacity=%220.4%22/%3E%3C/svg%3E');
 }
 
+.sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  pointer-events: none;
+}
+
 .page__blob--yellow {
   position: absolute;
   top: -140px;
@@ -85,8 +130,9 @@ img {
   height: 520px;
   border-radius: 50%;
   background: var(--blob-yellow);
-  filter: blur(2px);
-  opacity: 0.55;
+  filter: blur(50px);
+  opacity: 0.5;
+  animation: blob-drift-yellow 30s ease-in-out infinite;
 }
 
 .page__blob--green {
@@ -97,7 +143,29 @@ img {
   height: 440px;
   border-radius: 50%;
   background: var(--blob-green);
-  opacity: 0.5;
+  filter: blur(50px);
+  opacity: 0.45;
+  animation: blob-drift-green 36s ease-in-out infinite;
+}
+
+@keyframes blob-drift-yellow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, 18px) scale(1.06);
+  }
+}
+
+@keyframes blob-drift-green {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-26px, -20px) scale(0.94);
+  }
 }
 
 .section {
@@ -123,19 +191,64 @@ img {
   display: flex;
   align-items: center;
   gap: clamp(12px, 3vw, 34px);
-  background: rgba(255, 253, 251, 0.95);
-  border: 1px solid rgba(59, 44, 41, 0.09);
+  background: linear-gradient(
+    170deg,
+    rgba(255, 253, 251, 0.97),
+    rgba(253, 245, 241, 0.93)
+  );
+  border: 1px solid rgba(176, 115, 108, 0.16);
   border-radius: 999px;
-  padding: 12px clamp(16px, 4vw, 30px);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  padding: 12px clamp(16px, 4vw, 34px);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  width: 100%;
-  max-width: 1280px;
+  width: auto;
+  max-width: 100%;
   box-sizing: border-box;
-  overflow: hidden;
+  box-shadow: 0 20px 44px -28px rgba(93, 58, 52, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.nav__link {
+  position: relative;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+/* hairline that draws out from the centre on hover */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* the CTA keeps a faint rule so it reads as the destination */
+.nav a.nav__cta::after {
+  transform: scaleX(1);
+  opacity: 0.3;
+}
+
+.nav a.nav__cta:hover::after {
+  opacity: 0.6;
 }
 
 .nav__checkbox {
@@ -159,6 +272,31 @@ img {
   flex-shrink: 0;
 }
 
+/* mobile-only quick action, sized to match the hamburger it sits beside */
+.nav__whatsapp {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(176, 115, 108, 0.12);
+  flex-shrink: 0;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.nav__whatsapp:hover {
+  color: var(--accent);
+  background: rgba(176, 115, 108, 0.2);
+  transform: translateY(-1px);
+}
+
+.nav__whatsapp-icon {
+  width: 19px;
+  height: 19px;
+}
+
 .nav__toggle-bar {
   display: block;
   width: 20px;
@@ -177,10 +315,27 @@ img {
   color: var(--accent);
 }
 
+/* The logo is a JPG with a white ground — clip it to a circle so the corners
+   don't read as a white box on either surface. Size interpolates between
+   --logo-max and --logo-min as --nav-shrink runs 0 → 1 on scroll. */
+.nav__mark {
+  --logo-size: calc(
+    var(--logo-max) + (var(--logo-min) - var(--logo-max)) * var(--nav-shrink)
+  );
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
 .nav__logo {
-  font-family: 'Bodoni Moda', Didot, serif;
-  font-size: 17px;
-  letter-spacing: 0.14em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 18px;
+  letter-spacing: 0.1em;
   text-transform: none;
   padding-left: 0.2em;
   color: var(--text);
@@ -197,6 +352,41 @@ img {
 @media (min-width: 769px) {
   .nav {
     justify-content: center;
+    gap: clamp(18px, 2.4vw, 34px);
+  }
+
+  /* desktop shows the mark alone; the link keeps its aria-label */
+  .nav__wordmark {
+    display: none;
+  }
+
+  .nav__logo {
+    position: relative;
+    padding: 0 clamp(20px, 2.4vw, 32px);
+  }
+
+  /* hairline rules flanking the mark, fading out at both ends */
+  .nav__logo::before,
+  .nav__logo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1px;
+    height: 26px;
+    translate: 0 -50%;
+    background: linear-gradient(
+      rgba(176, 115, 108, 0),
+      rgba(176, 115, 108, 0.4),
+      rgba(176, 115, 108, 0)
+    );
+  }
+
+  .nav__logo::before {
+    left: 0;
+  }
+
+  .nav__logo::after {
+    right: 0;
   }
 
   .nav__menu {
@@ -226,28 +416,232 @@ img {
 
 /* Hero */
 .hero {
+  position: relative;
   text-align: center;
   padding: clamp(16px, 4vw, 48px) clamp(20px, 5vw, 32px) 0;
+  isolation: isolate;
+}
+
+/* Hero — ambient backdrop. Breaks out of the 1280px page to span the viewport. */
+.hero__backdrop {
+  position: absolute;
+  top: calc(-1 * (var(--nav-height) + 12px));
+  bottom: -18%;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  will-change: transform;
+}
+
+.hero__aura--blush {
+  top: 4%;
+  left: -4%;
+  width: 52vw;
+  max-width: 760px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(244, 197, 190, 0.85),
+    rgba(244, 197, 190, 0) 68%
+  );
+  animation: hero-drift-a 26s ease-in-out infinite;
+}
+
+.hero__aura--butter {
+  top: 24%;
+  right: -6%;
+  width: 48vw;
+  max-width: 700px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 55% 45%,
+    rgba(245, 231, 198, 0.9),
+    rgba(245, 231, 198, 0) 70%
+  );
+  animation: hero-drift-b 32s ease-in-out infinite;
+}
+
+.hero__aura--sage {
+  bottom: -4%;
+  left: 30%;
+  width: 40vw;
+  max-width: 560px;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(213, 220, 203, 0.75),
+    rgba(213, 220, 203, 0) 70%
+  );
+  animation: hero-drift-c 38s ease-in-out infinite;
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 46%,
+    rgba(255, 252, 250, 0.55),
+    rgba(255, 252, 250, 0) 70%
+  );
+}
+
+@keyframes hero-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+@keyframes hero-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(0.95);
+  }
+}
+
+@keyframes hero-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  50% {
+    transform: translate3d(6%, -3%, 0) scale(1.06);
+  }
+}
+
+/* Hero — arch frame */
+.hero__frame {
+  position: relative;
+  width: var(--hero-arch-width);
+  max-width: 100%;
+  /* sits just below the title — the gap scales with the viewport */
+  margin: clamp(6px, 1.4vw, 20px) auto 0;
+}
+
+.hero__halo {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(245, 231, 198, 0.55) 70deg,
+    rgba(255, 255, 255, 0) 150deg,
+    rgba(244, 197, 190, 0.5) 240deg,
+    rgba(255, 255, 255, 0) 330deg
+  );
+  filter: blur(46px);
+  opacity: 0.85;
+  animation: hero-halo-spin 44s linear infinite;
+}
+
+.hero__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  translate: -50% -50%;
+  border-radius: 999px 999px 34px 34px;
+  border: 1px solid rgba(176, 115, 108, 0.22);
+  pointer-events: none;
+  animation: hero-ring-breathe 9s ease-in-out infinite;
+}
+
+.hero__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  transform: translateX(-140%);
+  animation: hero-sheen 11s ease-in-out infinite;
+}
+
+@keyframes hero-halo-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes hero-ring-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 0.35;
+  }
+}
+
+@keyframes hero-sheen {
+  0%,
+  62% {
+    transform: translateX(-140%);
+  }
+  86%,
+  100% {
+    transform: translateX(140%);
+  }
 }
 
 .hero__title {
-  font-family: 'Bodoni Moda', Didot, serif;
-  font-size: clamp(40px, 11vw, 128px);
-  line-height: 0.95;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(44px, 11.5vw, 132px);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  word-spacing: 0.04em;
   color: var(--text);
   max-width: 100%;
 }
 
 .hero__image-wrap {
   position: relative;
-  width: var(--hero-arch-width);
+  width: 100%;
   height: var(--hero-arch-height);
-  margin: -46px auto 0;
+  margin: 0 auto;
   border-radius: 999px 999px 18px 18px;
   overflow: hidden;
   box-shadow: 0 32px 70px -34px rgba(59, 44, 41, 0.45);
   flex-shrink: 0;
+  animation: hero-float 12s ease-in-out infinite;
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .hero__image-wrap img {
@@ -260,42 +654,100 @@ img {
 }
 
 .hero__tagline {
-  font-family: 'Bodoni Moda', Didot, serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-style: italic;
-  font-size: clamp(22px, 5vw, 34px);
+  font-size: clamp(23px, 5vw, 35px);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
   margin: clamp(28px, 6vw, 44px) 0 0;
   color: #5a4340;
   padding: 0 8px;
 }
 
 .hero__description {
-  font-size: clamp(14px, 3.5vw, 15px);
-  line-height: 1.85;
-  font-weight: 300;
-  max-width: 440px;
-  margin: 16px auto 0;
+  font-size: clamp(14.5px, 3.5vw, 16px);
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  max-width: 46ch;
+  margin: 18px auto 0;
   padding: 0 4px;
   color: var(--text-muted);
+}
+
+/* Divider */
+.divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 22px);
+  width: min(560px, 100% - clamp(40px, 10vw, 128px));
+  margin: clamp(44px, 8vw, 78px) auto 0;
+  color: var(--accent);
+}
+
+.divider__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(176, 115, 108, 0),
+    rgba(176, 115, 108, 0.42)
+  );
+}
+
+.divider__rule:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(176, 115, 108, 0.42),
+    rgba(176, 115, 108, 0)
+  );
+}
+
+.divider__star {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.8;
+  animation: divider-twinkle 6s ease-in-out infinite;
+}
+
+@keyframes divider-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(45deg);
+  }
 }
 
 /* Petits */
 .petits {
   padding: clamp(48px, 10vw, 92px) clamp(20px, 5vw, 64px) 0;
-  margin-top: clamp(40px, 8vw, 76px);
   scroll-margin-top: 80px;
 }
 
 .petits__title {
   text-align: center;
-  font-family: 'Bodoni Moda', Didot, serif;
-  font-size: clamp(32px, 7vw, 44px);
-  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(33px, 7vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
 }
 
 .petits__subtitle {
   text-align: center;
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #9b7c76;
   margin-bottom: clamp(32px, 6vw, 52px);
@@ -351,16 +803,19 @@ img {
 }
 
 .petit-card__name {
-  font-family: 'Bodoni Moda', Didot, serif;
-  font-size: clamp(20px, 4vw, 25px);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(21px, 4vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
   margin-top: 20px;
   padding: 0 16px;
 }
 
 .petit-card__detail {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--text-soft);
-  margin-top: 6px;
+  margin-top: 8px;
   line-height: 1.6;
   padding: 0 16px;
 }
@@ -389,11 +844,34 @@ img {
   overflow: hidden;
 }
 
-.room__image--small {
+.room__portrait {
   position: relative;
   width: 42%;
-  aspect-ratio: 4 / 5;
   margin-top: 8%;
+}
+
+/* Arched "About me", set on a circle 12 units outside the arch's own curve. */
+.room__arc {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.room__arc text {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 20px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  fill: var(--accent);
+}
+
+.room__image--small {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   border-radius: 999px 999px 20px 20px;
   overflow: hidden;
 }
@@ -422,25 +900,38 @@ img {
 
 .room__label {
   font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .room__quote {
-  font-family: 'Bodoni Moda', Didot, serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-style: italic;
-  font-size: clamp(22px, 4.5vw, 27px);
-  line-height: 1.4;
+  font-size: clamp(23px, 4.5vw, 28px);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
   margin: 16px 0 0;
 }
 
 .room__text {
-  font-size: clamp(14px, 3.5vw, 14px);
+  font-size: clamp(14.5px, 3.5vw, 15px);
   line-height: 1.8;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--text-muted);
   margin: 18px 0 0;
+}
+
+.room__text a {
+  color: var(--accent);
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(176, 115, 108, 0.35);
+}
+
+.room__text a:hover {
+  border-bottom-color: currentColor;
 }
 
 /* Saisons */
@@ -496,9 +987,11 @@ img {
 }
 
 .saison-card__name {
-  font-family: 'Bodoni Moda', Didot, serif;
-  font-size: clamp(28px, 5vw, 34px);
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(29px, 5vw, 35px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
 /* Order */
@@ -511,31 +1004,92 @@ img {
   scroll-margin-top: 80px;
 }
 
+.order__mark {
+  width: clamp(76px, 12vw, 96px);
+  height: clamp(76px, 12vw, 96px);
+  border-radius: 50%;
+  margin: 0 auto clamp(24px, 5vw, 34px);
+  box-shadow: 0 18px 40px -22px rgba(59, 44, 41, 0.55);
+}
+
 .order__title {
-  font-family: 'Bodoni Moda', Didot, serif;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-style: italic;
-  font-size: clamp(32px, 7vw, 60px);
-  line-height: 1.15;
+  font-size: clamp(33px, 7vw, 62px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   max-width: 28em;
   margin: 0 auto;
 }
 
-.order__cta {
-  display: inline-block;
-  margin-top: clamp(24px, 5vw, 34px);
-  background: var(--order-text);
-  color: var(--order-btn-text);
-  border-radius: 999px;
-  padding: 16px 32px;
-  min-height: 48px;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  line-height: 1.2;
+.order__lead {
+  margin: clamp(14px, 3vw, 20px) auto 0;
+  max-width: 34ch;
+  font-size: clamp(14px, 3.5vw, 15px);
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
 }
 
-.order__cta:hover {
-  color: var(--text);
+.order__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px clamp(14px, 3vw, 20px);
+  margin-top: clamp(20px, 4vw, 28px);
+}
+
+/* phone and WhatsApp share one footprint — fill marks the primary action,
+   outline the companion one, but neither out-sizes the other */
+.order__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 14px clamp(26px, 5vw, 36px);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(17px, 3.6vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.order__action-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.order__action--fill {
+  background: var(--order-text);
+  color: var(--order-btn-text);
+  box-shadow: 0 16px 34px -20px rgba(59, 44, 41, 0.6);
+}
+
+.order__action--fill:hover {
+  color: var(--order-btn-text);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 42px -20px rgba(59, 44, 41, 0.7);
+}
+
+.order__action--outline {
+  border: 1px solid rgba(253, 246, 243, 0.55);
+  color: var(--order-text);
+}
+
+.order__action--outline:hover {
+  color: var(--order-text);
+  background: rgba(253, 246, 243, 0.14);
+  border-color: rgba(253, 246, 243, 0.85);
+  transform: translateY(-2px);
 }
 
 .order__footer {
@@ -562,6 +1116,36 @@ img {
   color: #fff;
 }
 
+.order__socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.order__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 246, 243, 0.4);
+  color: var(--order-text);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.order__social:hover {
+  color: var(--order-text);
+  background: rgba(253, 246, 243, 0.16);
+  border-color: rgba(253, 246, 243, 0.8);
+  transform: translateY(-1px);
+}
+
+.order__social-icon {
+  width: 16px;
+  height: 16px;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .petits__grid {
@@ -582,7 +1166,8 @@ img {
 
 @media (max-width: 768px) {
   :root {
-    --nav-height: 56px;
+    /* clears the taller pill the 42px logo mark creates */
+    --nav-height: 74px;
     --hero-arch-width: 300px;
     --hero-arch-height: 390px;
     --gallery-arch-height: 280px;
@@ -608,6 +1193,8 @@ img {
     border-radius: 20px;
     padding: 8px 12px;
     gap: 0;
+    width: 100%;
+    max-width: 1280px;
     overflow: visible;
   }
 
@@ -628,15 +1215,28 @@ img {
 
   .nav__toggle {
     display: flex;
+    order: 3;
+    margin-left: 4px;
+  }
+
+  .nav__whatsapp {
+    display: flex;
     order: 2;
     margin-left: auto;
   }
 
+  /* mobile keeps the mark and the name together */
   .nav__logo {
     order: 1;
     font-size: 16px;
     letter-spacing: 0.1em;
     padding-left: 0;
+    gap: 9px;
+  }
+
+  .nav__mark {
+    --logo-max: 42px;
+    --logo-min: 30px;
   }
 
   .nav__link {
@@ -678,6 +1278,12 @@ img {
     font-weight: 500;
   }
 
+  /* the drawer already separates items with borders — no hover rule needed */
+  .nav__menu .nav__link::after,
+  .nav .nav__menu .nav__cta::after {
+    display: none;
+  }
+
   .room__card {
     position: relative;
     left: auto;
@@ -696,6 +1302,17 @@ img {
   .room__image--small {
     width: 100%;
     margin-top: 0;
+  }
+
+  /* the portrait carries the section on small screens */
+  .room__image--large {
+    display: none;
+  }
+
+  .room__portrait {
+    width: 100%;
+    /* room for the arched label */
+    margin-top: 44px;
   }
 
   .saisons__grid {
@@ -721,9 +1338,34 @@ img {
     margin: 0 auto;
   }
 
-  .order__cta {
+  .order__actions {
+    flex-direction: column;
+  }
+
+  .order__action {
     width: 100%;
     max-width: 320px;
     box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__aura,
+  .hero__halo,
+  .hero__ring,
+  .hero__sheen,
+  .hero__image-wrap,
+  .divider__star,
+  .page__blob--yellow,
+  .page__blob--green {
+    animation: none !important;
+  }
+
+  .hero__sheen {
+    display: none;
   }
 }

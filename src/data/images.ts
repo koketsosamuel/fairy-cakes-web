@@ -11,4 +11,8 @@ export const images = {
     large: '/images/room-large.jpg',
     small: '/images/room-small.jpg',
   },
+  /** Portrait of Sabena, used in the About section. */
+  portrait: '/images/sabena.jpg',
+  /** Circular Fairy Cakes brand mark (pink on white). */
+  logo: '/images/logo.jpg',
 } as const;

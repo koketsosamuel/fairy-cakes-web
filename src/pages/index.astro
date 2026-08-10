@@ -2,13 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Divider from '../components/Divider.astro';
 import Petits from '../components/Petits.astro';
 import Room from '../components/Room.astro';
 import Saisons from '../components/Saisons.astro';
 import Order from '../components/Order.astro';
+import Sparkles from '../components/Sparkles.astro';
 ---
 
 <Layout>
+  <Sparkles />
   <div class="page-shell">
     <Nav />
     <main class="page">
@@ -17,6 +20,7 @@ import Order from '../components/Order.astro';
       <div class="page__blob--green" aria-hidden="true"></div>
 
       <Hero />
+      <Divider />
       <Petits />
       <Room />
       <Saisons />

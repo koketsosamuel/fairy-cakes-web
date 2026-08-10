@@ -1,14 +1,64 @@
 ---
+import { images } from '../data/images';
 import { site } from '../data/site';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import InstagramIcon from './icons/InstagramIcon.astro';
+import FacebookIcon from './icons/FacebookIcon.astro';
+import PhoneIcon from './icons/PhoneIcon.astro';
 ---
 
 <section id="contact" class="section order" aria-labelledby="order-title">
+  <img
+    class="order__mark"
+    src={images.logo}
+    alt={`${site.name} logo`}
+    width="96"
+    height="96"
+    loading="lazy"
+  />
   <h2 id="order-title" class="order__title">Enquire for your order.</h2>
-  <a href={`mailto:${site.email}`} class="order__cta">Email for enquiries</a>
+  <p class="order__lead">
+    All orders are placed on this number — give Sabena a call or a WhatsApp.
+  </p>
+
+  <div class="order__actions">
+    <a href={site.phoneHref} class="order__action order__action--fill">
+      <PhoneIcon class="order__action-icon" />
+      <span>{site.phone}</span>
+    </a>
+    <a
+      href={site.whatsappUrl}
+      class="order__action order__action--outline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <WhatsAppIcon class="order__action-icon" />
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
   <div class="order__footer">
     <span>{site.locationShort}, {site.city}</span>
     <a href={`mailto:${site.email}`}>{site.email}</a>
-    <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"
-      >@{site.instagram}</a>
+    <div class="order__socials">
+      <a
+        href={site.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="order__social"
+        aria-label="Fairy Cakes on Facebook"
+      >
+        <FacebookIcon class="order__social-icon" />
+      </a>
+      <a
+        href={site.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="order__social"
+        aria-label="Fairy Cakes on Instagram"
+      >
+        <InstagramIcon class="order__social-icon" />
+      </a>
+    </div>
   </div>
 </section>

@@ -4,14 +4,28 @@ import { site } from '../data/site';
 ---
 
 <section class="section hero" aria-labelledby="hero-title">
-  <h1 id="hero-title" class="hero__title">{site.name}</h1>
-  <div class="hero__image-wrap">
-    <img
-      src={images.hero}
-      alt="Tea party cake with teapot, peonies, and macarons by Fairy Cakes"
-      loading="eager"
-    />
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__aura hero__aura--blush"></span>
+    <span class="hero__aura hero__aura--butter"></span>
+    <span class="hero__aura hero__aura--sage"></span>
+    <span class="hero__veil"></span>
   </div>
+
+  <h1 id="hero-title" class="hero__title">{site.name}</h1>
+
+  <div class="hero__frame">
+    <span class="hero__halo" aria-hidden="true"></span>
+    <span class="hero__ring" aria-hidden="true"></span>
+    <div class="hero__image-wrap">
+      <img
+        src={images.hero}
+        alt="Tea party cake with teapot, peonies, and macarons by Fairy Cakes"
+        loading="eager"
+      />
+      <span class="hero__sheen" aria-hidden="true"></span>
+    </div>
+  </div>
+
   <p class="hero__tagline">{site.tagline}</p>
   <p class="hero__description">{site.description}</p>
 </section>

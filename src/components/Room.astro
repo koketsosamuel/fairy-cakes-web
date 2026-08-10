@@ -4,31 +4,45 @@ import { site } from '../data/site';
 ---
 
 <section id="about" class="section room" aria-labelledby="room-label">
+  <h2 id="room-label" class="visually-hidden">About {site.owner}</h2>
   <div class="room__layout">
     <div class="room__images">
       <div class="room__image--large">
         <img
           src={images.room.large}
-          alt="Fairy Cakes display by Sabena"
+          alt="Iced Christmas tree cookies in sage and teal, piped with knit and pine textures"
           loading="lazy"
         />
       </div>
-      <div class="room__image--small">
-        <img
-          src={images.room.small}
-          alt={`${site.owner} at work in the Fairy Cakes kitchen`}
-          loading="lazy"
-        />
+      <div class="room__portrait">
+        {/* Label curves along the top of the arch, just outside its edge. */}
+        <svg class="room__arc" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="room-arc-path" d="M -12 200 A 212 212 0 0 1 412 200" fill="none" />
+          </defs>
+          <text><textPath href="#room-arc-path" startOffset="50%" text-anchor="middle"
+              >About me</textPath
+            ></text
+          >
+        </svg>
+        <div class="room__image--small">
+          <img
+            src={images.portrait}
+            alt={`${site.owner}, the baker behind Fairy Cakes`}
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
     <div class="room__card">
-      <p id="room-label" class="room__label">About {site.owner}</p>
       <p class="room__quote">
         Hi! I'm {site.owner}. {site.bio}
       </p>
       <p class="room__text">
         Based in {site.location}. From celebration tiers to petits fours, every order is made with
-        quiet care — message or email to tell us what you're dreaming of.
+        quiet care — WhatsApp <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer"
+          >{site.phone}</a
+        > to tell me what you're dreaming of.
       </p>
     </div>
   </div>
