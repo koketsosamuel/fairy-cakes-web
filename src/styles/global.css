@@ -114,14 +114,6 @@ img {
   background-image: url('data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%223%22/%3E%3C/filter%3E%3Crect width=%22140%22 height=%22140%22 filter=%22url(%23n)%22 opacity=%220.4%22/%3E%3C/svg%3E');
 }
 
-.sparkle-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: none;
-  pointer-events: none;
-}
-
 .page__blob--yellow {
   position: absolute;
   top: -140px;
@@ -1178,9 +1170,8 @@ img {
 
   /* Phones stutter hardest right here: three animated 60px-blur auras, a
      spinning conic halo, a breathing ring, and a sweeping sheen were all
-     compositing under the sparkle canvas at once. Trim to one calm,
-     unanimated wash so the section stays elegant without fighting the
-     canvas for frame budget. */
+     compositing at once. Trim to one calm, unanimated wash so the section
+     stays elegant without burning the frame budget. */
   .hero__aura--butter,
   .hero__aura--sage,
   .hero__halo,

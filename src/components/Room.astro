@@ -11,7 +11,7 @@ import { site } from '../data/site';
       <div class="room__image--large">
         <Image
           src={images.room.large}
-          alt="Iced Christmas tree cookies in sage and teal, piped with knit and pine textures"
+          alt="Mint buttercream cake with lilac piped flowers, butterflies, and a gold name topper"
           width={1150}
           loading="lazy"
         />
@@ -30,7 +30,7 @@ import { site } from '../data/site';
         <div class="room__image--small">
           <Image
             src={images.portrait}
-            alt={`${site.owner}, the baker behind Fairy Cakes`}
+            alt={`${site.owner}, the baker behind ${site.name}`}
             width={960}
             loading="lazy"
           />
@@ -42,8 +42,11 @@ import { site } from '../data/site';
         Hi! I'm {site.owner}. {site.bio}
       </p>
       <p class="room__text">
-        Based in {site.location}. From celebration tiers to petits fours, every order is made with
-        quiet care — WhatsApp <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer"
+        Based in {site.location}. From celebration cakes and cupcakes to high teas and corporate
+        teas, every order is baked fresh and finished by hand — WhatsApp <a
+          href={site.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           >{site.phone}</a
         > to tell me what you're dreaming of.
       </p>

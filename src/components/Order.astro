@@ -18,7 +18,7 @@ import PhoneIcon from './icons/PhoneIcon.astro';
   />
   <h2 id="order-title" class="order__title">Enquire for your order.</h2>
   <p class="order__lead">
-    All orders are placed on this number — give Sabena a call or a WhatsApp.
+    All orders are placed on this number — give {site.owner} a call or a WhatsApp.
   </p>
 
   <div class="order__actions">
@@ -46,7 +46,7 @@ import PhoneIcon from './icons/PhoneIcon.astro';
         target="_blank"
         rel="noopener noreferrer"
         class="order__social"
-        aria-label="Fairy Cakes on Facebook"
+        aria-label={`${site.name} on Facebook`}
       >
         <FacebookIcon class="order__social-icon" />
       </a>
@@ -55,7 +55,7 @@ import PhoneIcon from './icons/PhoneIcon.astro';
         target="_blank"
         rel="noopener noreferrer"
         class="order__social"
-        aria-label="Fairy Cakes on Instagram"
+        aria-label={`${site.name} on Instagram`}
       >
         <InstagramIcon class="order__social-icon" />
       </a>
