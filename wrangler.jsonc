@@ -8,7 +8,7 @@
   },
   "routes": [
     {
-      "pattern": "fairycakes.brightsync.co.za",
+      "pattern": "cakesbytina.brightsync.co.za",
       "custom_domain": true
     }
   ],
